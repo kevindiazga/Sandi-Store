@@ -1,0 +1,22 @@
+{
+  "name": "sandi-store",
+  "version": "0.1.0",
+  "description": "Sistema de información para la gestión de inventarios, ventas y rentabilidad de Sandi Store (Semillero de Investigación UNIMINUTO)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Kevin Santiago Diaz Garnica",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "mysql2": "^3.11.0"
+  }
+}

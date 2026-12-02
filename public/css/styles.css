@@ -1,0 +1,217 @@
+/* =============================================================================
+   SANDI STORE · Estilos
+   Identidad: fondo negro con acento morado (el mismo estilo de las fotos de producto).
+   Para cambiar los colores de la marca basta editar las variables de :root.
+   ============================================================================= */
+
+:root {
+  --fondo: #0a0a0f;
+  --superficie: #13131b;
+  --superficie-2: #1b1b27;
+  --borde: #2a2a3b;
+  --texto: #ececf5;
+  --texto-suave: #9d9db5;
+
+  --morado: #9b5cff;
+  --morado-oscuro: #7b3fe4;
+  --morado-brillo: rgba(155, 92, 255, 0.35);
+
+  --verde: #34d399;
+  --rojo: #ff5d73;
+  --ambar: #f5b84a;
+
+  --radio: 10px;
+  --fuente: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+h2 { margin: 0 0 4px; font-size: 1.05rem; }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+  box-shadow: 0 6px 30px -12px var(--morado-brillo);
+}
+.marca { display: flex; flex-direction: column; }
+.marca__logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #fff;
+  text-shadow: 0 0 18px var(--morado-brillo), 0 0 4px var(--morado);
+}
+.marca__sub { font-size: 0.8rem; color: var(--texto-suave); }
+
+.selector-tienda { display: flex; align-items: center; gap: 8px; }
+.selector-tienda label { color: var(--texto-suave); font-size: 0.85rem; }
+
+/* ---------- Navegación ---------- */
+.pestanas {
+  display: flex;
+  gap: 4px;
+  padding: 10px 24px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--borde);
+}
+.pestana {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--texto-suave);
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pestana:hover { color: var(--texto); }
+.pestana.activa { color: #fff; border-bottom-color: var(--morado); }
+
+/* ---------- Estructura ---------- */
+.contenido { padding: 20px 24px 60px; max-width: 1280px; margin: 0 auto; }
+.vista { display: none; }
+.vista.activa { display: block; }
+
+.panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px;
+}
+.rejilla-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; align-items: start; }
+.ayuda { margin: 0 0 12px; color: var(--texto-suave); font-size: 0.85rem; }
+.suave { color: var(--texto-suave); }
+
+/* ---------- Formularios ---------- */
+input, select {
+  width: 100%;
+  background: var(--superficie-2);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+}
+input:focus, select:focus, button:focus-visible {
+  outline: none;
+  border-color: var(--morado);
+  box-shadow: 0 0 0 3px var(--morado-brillo);
+}
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 10px; }
+.formulario { display: flex; flex-direction: column; }
+.fila-formulario { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 8px; }
+.fila-formulario .campo { margin-bottom: 0; }
+.campo--ancho { flex: 1 1 220px; }
+.campo--medio { flex: 0 1 130px; }
+.campo--corto { flex: 0 1 90px; }
+.barra-filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+.barra-filtros label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--texto-suave); }
+.barra-filtros input[type="search"] { min-width: 280px; }
+.rejilla-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 14px; }
+
+/* ---------- Botones ---------- */
+.btn {
+  background: var(--superficie-2);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 9px 16px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--morado); }
+.btn--principal { background: var(--morado-oscuro); border-color: var(--morado); color: #fff; }
+.btn--principal:hover { background: var(--morado); box-shadow: 0 0 16px var(--morado-brillo); }
+.btn--secundario { background: transparent; }
+.btn--mini { padding: 4px 9px; font-size: 0.8rem; }
+.btn--peligro:hover { border-color: var(--rojo); color: var(--rojo); }
+
+/* ---------- Tablas ---------- */
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--texto-suave); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--superficie-2); }
+td .acciones { display: flex; gap: 6px; justify-content: flex-end; }
+.vacio { color: var(--texto-suave); text-align: center; padding: 18px; }
+
+/* ---------- Etiquetas de estado ---------- */
+.insignia { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.insignia--ok { background: rgba(52, 211, 153, 0.14); color: var(--verde); }
+.insignia--bajo { background: rgba(245, 184, 74, 0.16); color: var(--ambar); }
+.insignia--agotado { background: rgba(255, 93, 115, 0.16); color: var(--rojo); }
+.positivo { color: var(--verde); }
+.negativo { color: var(--rojo); }
+
+/* ---------- Tarjetas del resumen ---------- */
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 14px 16px;
+}
+.tarjeta--destacada { border-color: var(--morado); box-shadow: 0 0 22px -8px var(--morado-brillo); }
+.tarjeta__titulo { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--texto-suave); }
+.tarjeta__valor { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+.tarjeta__nota { font-size: 0.8rem; color: var(--texto-suave); margin-top: 2px; }
+
+.lista-alertas { list-style: none; margin: 0; padding: 0; }
+.lista-alertas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--borde); }
+
+/* ---------- Carrito ---------- */
+.pie-carrito { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 14px; }
+.pie-carrito .campo { margin-bottom: 0; min-width: 160px; }
+.totales { font-size: 1.05rem; }
+
+/* ---------- Diálogos y mensajes ---------- */
+dialog {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--morado);
+  border-radius: 14px;
+  padding: 22px;
+  width: min(640px, 94vw);
+  box-shadow: 0 0 50px -10px var(--morado-brillo);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+.acciones-dialogo { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+.mensajes { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 50; }
+.mensaje {
+  background: var(--superficie-2);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--verde);
+  padding: 10px 16px;
+  border-radius: 8px;
+  max-width: 360px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.mensaje--error { border-left-color: var(--rojo); }
+
+@media (max-width: 640px) {
+  .encabezado, .pestanas, .contenido { padding-left: 14px; padding-right: 14px; }
+  .rejilla-2 { grid-template-columns: 1fr; }
+  .barra-filtros input[type="search"] { min-width: 0; width: 100%; }
+}
+
+/* Los nombres de producto pueden partirse en varias líneas dentro de los paneles de dos columnas */
+.rejilla-2 td:first-child { white-space: normal; }
